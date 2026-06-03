@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex-9 // Rule-Based AI Chatbot</title>
+    <!-- Google Fonts: Orbitron (Futuristic) and Inter (Clean UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Futuristic Sidebar / Left Panel -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-glow"></div>
+                <div class="logo-content">
+                    <i class="fa-solid fa-robot logo-icon animate-pulse"></i>
+                    <h2>APEX-9</h2>
+                </div>
+                <span class="system-status"><span class="status-dot"></span> ONLINE</span>
+            </div>
+            
+            <div class="sidebar-menu">
+                <div class="menu-item active">
+                    <i class="fa-solid fa-comments"></i>
+                    <span>Primary Core Chat</span>
+                </div>
+                <div class="menu-info">
+                    <h3>SYSTEM SPECIFICATIONS</h3>
+                    <div class="spec-stat">
+                        <span class="stat-label">Model Type:</span>
+                        <span class="stat-val font-accent">Rule Engine v1.0</span>
+                    </div>
+                    <div class="spec-stat">
+                        <span class="stat-label">Response Array:</span>
+                        <span class="stat-val font-accent">20+ Nodes</span>
+                    </div>
+                    <div class="spec-stat">
+                        <span class="stat-label">Latency:</span>
+                        <span class="stat-val font-accent">&lt; 1ms</span>
+                    </div>
+                    <div class="spec-stat">
+                        <span class="stat-label">Subsystem:</span>
+                        <span class="stat-val font-accent">Python / Flask</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button id="clear-chat-btn" class="action-btn clear-btn">
+                    <i class="fa-solid fa-trash-can"></i> Clear Terminal
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-viewport">
+            <header class="chat-header">
+                <div class="header-details">
+                    <div class="bot-avatar-header">
+                        <div class="avatar-glow"></div>
+                        <i class="fa-solid fa-network-wired"></i>
+                    </div>
+                    <div>
+                        <h1>Central AI Core</h1>
+                        <p class="subtitle">Rule-based simulation interface</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <span class="badge"><i class="fa-solid fa-code"></i> VERIFIED</span>
+                </div>
+            </header>
+
+            <!-- Conversation Display Area -->
+            <section class="conversation-container" id="chat-box">
+                <!-- Welcome greeting -->
+                <div class="message bot-message fade-in-up">
+                    <div class="bot-avatar">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="message-bubble-wrapper">
+                        <div class="message-bubble">
+                            <div class="message-text">Greetings, Agent. I am Apex-9. My rule-based logic is fully operational. How may I assist you today? 🤖</div>
+                        </div>
+                        <span class="message-timestamp">System Init</span>
+                    </div>
+                </div>
+                
+                <!-- Extra message suggestions for beginners -->
+                <div class="suggestions-container" id="suggestions-box">
+                    <p class="suggestions-title"><i class="fa-solid fa-terminal"></i> Suggested Prompts:</p>
+                    <div class="suggestions-list">
+                        <button class="suggestion-tag" onclick="sendSuggestion('hello')">hello</button>
+                        <button class="suggestion-tag" onclick="sendSuggestion('who are you')">who are you</button>
+                        <button class="suggestion-tag" onclick="sendSuggestion('what can you do')">what can you do</button>
+                        <button class="suggestion-tag" onclick="sendSuggestion('tell me a joke')">tell me a joke</button>
+                        <button class="suggestion-tag" onclick="sendSuggestion('tell me a secret')">tell me a secret</button>
+                        <button class="suggestion-tag" onclick="sendSuggestion('help')">help</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Input Bar Section -->
+            <footer class="chat-input-area">
+                <form id="chat-form" class="input-form">
+                    <input type="text" id="user-input" placeholder="Transmit query to core... (e.g. hello, help)" autocomplete="off" required>
+                    <button type="submit" id="send-btn" class="send-button" aria-label="Send message">
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Main JavaScript File -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
